@@ -1,8 +1,43 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Send, Mail, MapPin, Phone, CheckCircle } from "lucide-react";
+import { Send, Mail, MapPin, Phone, CheckCircle, Linkedin, Github } from "lucide-react";
 import { useState, FormEvent } from "react";
+
+const contactLinks = [
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/midinti-akshay-kumar-1363502bb/",
+        icon: Linkedin,
+        external: true,
+        className:
+            "text-[#6EB8E1] border-[#6EB8E1]/35 hover:border-[#6EB8E1] hover:bg-[#6EB8E1]/15 hover:shadow-[0_10px_24px_-6px_rgba(110,184,225,0.45)]",
+    },
+    {
+        label: "GitHub",
+        href: "https://github.com/Midintiakshay",
+        icon: Github,
+        external: true,
+        className:
+            "text-[#C8ABE6] border-[#C8ABE6]/35 hover:border-[#C8ABE6] hover:bg-[#C8ABE6]/15 hover:shadow-[0_10px_24px_-6px_rgba(200,171,230,0.45)]",
+    },
+    {
+        label: "Email",
+        href: "mailto:akshaykumarmidinti@gmail.com",
+        icon: Mail,
+        external: false,
+        className:
+            "text-[#EC4186] border-[#EC4186]/35 hover:border-[#EC4186] hover:bg-[#EC4186]/15 hover:shadow-[0_10px_24px_-6px_rgba(236,65,134,0.45)]",
+    },
+    {
+        label: "Phone",
+        href: "tel:+918919883303",
+        icon: Phone,
+        external: false,
+        className:
+            "text-[#EE544A] border-[#EE544A]/35 hover:border-[#EE544A] hover:bg-[#EE544A]/15 hover:shadow-[0_10px_24px_-6px_rgba(238,84,74,0.45)]",
+    },
+];
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -94,25 +129,26 @@ export default function Contact() {
                         or just want to say hi, my inbox is always open.
                     </p>
 
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 text-[#D6E6F2] font-semibold mb-4 sm:mb-8">
-                        <a href="mailto:akshaykumarmidinti@gmail.com" className="flex items-center gap-3 hover:text-[#C8ABE6] transition-colors max-w-full">
-                            <div className="p-2.5 rounded-xl bg-[#38124A]/50 text-[#C8ABE6] border border-[#C8ABE6]/30 shrink-0">
-                                <Mail size={18} />
-                            </div>
-                            <span className="text-xs sm:text-sm break-all sm:break-normal">akshaykumarmidinti@gmail.com</span>
-                        </a>
-                        <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-xl bg-[#38124A]/50 text-[#EE544A] border border-[#EE544A]/35 shrink-0">
-                                <MapPin size={18} />
-                            </div>
-                            <span className="text-xs sm:text-sm">Telangana, India</span>
+                    <div className="flex flex-col items-center justify-center gap-4 mb-4 sm:mb-8">
+                        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+                            {contactLinks.map(({ label, href, icon: Icon, external, className }) => (
+                                <a
+                                    key={label}
+                                    href={href}
+                                    aria-label={label}
+                                    title={label}
+                                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#38124A]/50 border flex items-center justify-center hover:text-white hover:-translate-y-1 transition-all duration-300 ${className}`}
+                                >
+                                    <Icon size={22} />
+                                </a>
+                            ))}
                         </div>
-                        <a href="tel:+918919883303" className="flex items-center gap-3 hover:text-[#C8ABE6] transition-colors">
-                            <div className="p-2.5 rounded-xl bg-[#38124A]/50 text-[#6EB8E1] border border-[#6EB8E1]/30 shrink-0">
-                                <Phone size={18} />
-                            </div>
-                            <span className="text-xs sm:text-sm">+91 8919883303</span>
-                        </a>
+
+                        <div className="inline-flex items-center gap-2 text-[#D6E6F2]/75 font-medium text-xs sm:text-sm">
+                            <MapPin size={15} className="text-[#EE544A] shrink-0" />
+                            <span>Telangana, India</span>
+                        </div>
                     </div>
                 </div>
 

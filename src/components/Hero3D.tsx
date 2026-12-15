@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { Points, PointMaterial } from "@react-three/drei";
@@ -80,16 +80,38 @@ function createDeepSkyStars(count: number) {
     return { positions: pos, colors: cols };
 }
 
-const { positions: PARTICLE_POSITIONS, colors: PARTICLE_COLORS } = createParticleField(3000);
-const { positions: DEEP_STAR_POSITIONS, colors: DEEP_STAR_COLORS } = createDeepSkyStars(1200);
+const DESKTOP_PARTICLES = createParticleField(3000);
+const DESKTOP_DEEP_STARS = createDeepSkyStars(1200);
+const MOBILE_PARTICLES = createParticleField(450);
+const MOBILE_DEEP_STARS = createDeepSkyStars(150);
+
+const MOBILE_QUERY = "(max-width: 767px)";
+
+function subscribeViewport(callback: () => void) {
+    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    mediaQuery.addEventListener("change", callback);
+    return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getIsMobileSnapshot() {
+    return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getServerSnapshot(): boolean | null {
+    return null;
+}
 
 function ParticleRings({
     pointerRef,
+    isMobile,
 }: {
     pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+    isMobile: boolean;
 }) {
     const pointsRef = useRef<THREE.Points>(null);
     const deepRef = useRef<THREE.Points>(null);
+    const particles = isMobile ? MOBILE_PARTICLES : DESKTOP_PARTICLES;
+    const deepStars = isMobile ? MOBILE_DEEP_STARS : DESKTOP_DEEP_STARS;
 
     useFrame((state) => {
         const t = state.clock.getElapsedTime();
@@ -113,7 +135,7 @@ function ParticleRings({
 
     return (
         <>
-            <Points positions={PARTICLE_POSITIONS} colors={PARTICLE_COLORS} ref={pointsRef}>
+            <Points positions={particles.positions} colors={particles.colors} ref={pointsRef}>
                 <PointMaterial
                     transparent
                     vertexColors
@@ -125,7 +147,7 @@ function ParticleRings({
                 />
             </Points>
 
-            <Points positions={DEEP_STAR_POSITIONS} colors={DEEP_STAR_COLORS} ref={deepRef}>
+            <Points positions={deepStars.positions} colors={deepStars.colors} ref={deepRef}>
                 <PointMaterial
                     transparent
                     vertexColors
@@ -166,6 +188,11 @@ function CenterCore() {
 
 export default function Hero3D() {
     const pointerRef = useRef({ x: 0, y: 0 });
+    const isMobile = useSyncExternalStore(
+        subscribeViewport,
+        getIsMobileSnapshot,
+        getServerSnapshot
+    );
 
     useEffect(() => {
         const handlePointerMove = (e: PointerEvent) => {
@@ -201,7 +228,13 @@ export default function Hero3D() {
                 <pointLight position={[10, 10, 10]} intensity={1.1} color="#EC4186" />
                 <pointLight position={[-10, -10, -10]} intensity={1.1} color="#C8ABE6" />
 
-                <ParticleRings pointerRef={pointerRef} />
+                {isMobile !== null && (
+                    <ParticleRings
+                        key={isMobile ? "mobile" : "desktop"}
+                        pointerRef={pointerRef}
+                        isMobile={isMobile}
+                    />
+                )}
                 <CenterCore />
             </Canvas>
         </div>
