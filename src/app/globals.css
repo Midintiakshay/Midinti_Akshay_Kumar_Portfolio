@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a1828;
+  --color-foreground: #ffffff;
+
+  /* Dark Classic Blue + Neon Brights + Global Fusion Design Tokens */
+  --color-primary: #ec4186;
+  --color-accent: #6eb8e1;
+  --color-classic-blue: #0a1828;
+  --color-french-rose: #ec4186;
+  --color-valentino: #38124a;
+  --color-burnt-sienna: #ee544a;
+  --color-link-water: #d6e6f2;
+  --color-light-wisteria: #c8abe6;
+  --color-viking: #6eb8e1;
+  --color-pure-black: #040911;
+
+  --font-sans: "Inter", "Outfit", system-ui, sans-serif;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: #0a1828;
+  --foreground: #ffffff;
+  --color-primary: #ec4186;
+  --color-accent: #6eb8e1;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide Next.js dev indicators and overlays that appear in corners */
+nextjs-portal,
+[data-nextjs-dev-overlay],
+div[data-nextjs-toast-wrapper] {
+  display: none !important;
+}
+
+/* Neon Brights + Global Fusion Typography Gradients */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #d6e6f2 55%, #c8abe6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #ec4186 0%, #ee544a 35%, #c8abe6 70%, #6eb8e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-sunset {
+  background: linear-gradient(135deg, #ec4186 0%, #ee544a 52%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark Classic Blue + Valentino Glassmorphism Surfaces with Link Water Rim */
+.glass {
+  background: linear-gradient(145deg, rgba(16, 36, 60, 0.78) 0%, rgba(10, 24, 40, 0.88) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(214, 230, 242, 0.14);
+  box-shadow: 0 8px 32px 0 rgba(3, 8, 16, 0.55);
+}
+
+.glass-premium {
+  background: linear-gradient(145deg, rgba(56, 18, 74, 0.36) 0%, rgba(10, 24, 40, 0.9) 55%, rgba(5, 12, 22, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 171, 230, 0.2);
+  box-shadow: 0 18px 48px -6px rgba(3, 8, 16, 0.75);
+}
+
+/* Moving Border Utility */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.moving-border-container {
+  position: relative;
+  padding: 1px;
+  overflow: hidden;
+}
+
+.moving-border-bg {
+  content: "";
+  position: absolute;
+  inset: -200%;
+  background: conic-gradient(from 0deg, transparent, #ec4186, #ee544a, #ffffff, #c8abe6, #6eb8e1, transparent);
+  animation: rotate 4s linear infinite;
+  z-index: 0;
+}
+
+.moving-border-content {
+  position: relative;
+  z-index: 1;
+  background: #0a1828;
+  color: #ffffff;
+  width: 100%;
+  height: 100%;
+}
+
+/* Skills Big Rotating Circle Animations & Responsive Radii */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.skills-wheel {
+  --ring-1: 58px;
+  --ring-2: 102px;
+  --ring-3: 146px;
+}
+
+@media (min-width: 640px) {
+  .skills-wheel {
+    --ring-1: 94px;
+    --ring-2: 164px;
+    --ring-3: 234px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-wheel {
+    --ring-1: 126px;
+    --ring-2: 214px;
+    --ring-3: 302px;
+  }
+}
+
+.orbit-ring {
+  animation: orbit-cw 55s linear infinite;
+}
+
+.orbit-item {
+  animation: orbit-ccw 55s linear infinite;
+}
+
+.skills-wheel:hover .orbit-ring,
+.skills-wheel:hover .orbit-item {
+  animation-play-state: paused;
+}
+
+.logo-hover-glow:hover {
+  filter: drop-shadow(0 0 12px var(--glow-color, rgba(200, 171, 230, 0.55)));
+  transform: translateY(-2px) scale(1.05);
+  transition: all 0.25s ease;
+}
+
+/* Navigation Links */
+.nav-link {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c8abe6, #ec4186, #ffffff);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Custom Dark Classic Blue + Valentino Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1828;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38124a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8abe6;
+}
+
+.project-card-shadow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card-shadow:hover {
+  box-shadow: 0 22px 48px -10px rgba(56, 18, 74, 0.55);
+  transform: translateY(-3px);
+  border-color: rgba(200, 171, 230, 0.45);
+}
+
+.dashboard-mockup {
+  background: #06101c;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 230, 242, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+
+.dashboard-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
